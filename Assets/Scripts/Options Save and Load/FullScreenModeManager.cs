@@ -4,46 +4,43 @@ using UnityEngine.UI;
 
 public class FullScreenModeManager : MonoBehaviour
 {
-    public int fullScreenMode = 0;
     [SerializeField] Toggle _fullScreen, _borderless, _windowed;
 
-    public void SetScreenMode(int selectedToggleMode)
+   public void SetFullscreen(bool isOn)
     {
-        fullScreenMode = selectedToggleMode;
-        switch (selectedToggleMode)
+        if (isOn)
         {
-            case 0:
-                Screen.fullScreenMode = FullScreenMode.ExclusiveFullScreen;
-                break;
-            case 1:
-                Screen.fullScreenMode = FullScreenMode.Windowed;
-                break;
-            case 2:
-                Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
-                break;
-            default:
-                fullScreenMode = 0;
-                Screen.fullScreenMode = FullScreenMode.ExclusiveFullScreen;
-                break;
+            Screen.fullScreenMode = FullScreenMode.ExclusiveFullScreen;
+        }
+    }
+   public void SetWindowed(bool isOn)
+    {
+        if (isOn)
+        {
+            Screen.fullScreenMode = FullScreenMode.Windowed;
+        }
+    }
+   public void SetBorderlessWindow(bool isOn)
+    {
+        if (isOn)
+        {
+            Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
         }
     }
 
     private void Start()
     {
-        switch (fullScreenMode)
+        if (Screen.fullScreenMode == FullScreenMode.ExclusiveFullScreen)
         {
-            case 0:
-                _fullScreen.isOn = true;
-                break;
-            case 1:
-                _windowed.isOn = true;
-                break;
-            case 2:
-                _borderless.isOn = true;
-                break;
-            default:
-                _fullScreen.isOn = true;
-                break;
+            _fullScreen.SetIsOnWithoutNotify(true);
+        }
+        else if (Screen.fullScreenMode == FullScreenMode.Windowed)
+        {
+            _windowed.SetIsOnWithoutNotify(true);
+        }
+        else if (Screen.fullScreenMode == FullScreenMode.FullScreenWindow)
+        {
+            _borderless.SetIsOnWithoutNotify(true);
         }
     }
 }
